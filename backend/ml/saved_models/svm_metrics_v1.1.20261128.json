@@ -1,0 +1,32 @@
+{
+  "model_name": "Support Vector Machine (Retrained)",
+  "version": "1.1.20261128",
+  "algorithm": "LinearSVC (Calibrated cv=5)",
+  "train_samples": 4466,
+  "test_samples": 1115,
+  "feedback_samples_added": 7,
+  "accuracy": 0.9883408071748879,
+  "precision": 0.9594594594594594,
+  "recall": 0.9530201342281879,
+  "f1_score": 0.9562289562289562,
+  "confusion_matrix": {
+    "labels": [
+      "ham",
+      "spam"
+    ],
+    "matrix": [
+      [
+        960,
+        6
+      ],
+      [
+        7,
+        142
+      ]
+    ],
+    "tn": 960,
+    "fp": 6,
+    "fn": 7,
+    "tp": 142
+  }
+}

@@ -1,0 +1,64 @@
+name: Smart Anti-Spam CI/CD Pipeline
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test-backend:
+    name: Backend Unit & Integration Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Backend Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Train Models & Verify Metrics
+        run: |
+          PYTHONPATH=backend python backend/ml/train_svm.py
+          PYTHONPATH=backend python backend/ml/train_rf.py
+          PYTHONPATH=backend python backend/ml/evaluate_and_compare.py
+
+      - name: Run Pytest Test Suite
+        run: |
+          PYTHONPATH=backend pytest backend/tests -v
+
+      - name: Test MLOps Retraining Pipeline
+        run: |
+          PYTHONPATH=backend python backend/ml/retrain.py --force
+
+  build-frontend:
+    name: Frontend TypeScript & Vite Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Typecheck and Build Vite App
+        working-directory: ./frontend
+        run: npm run build

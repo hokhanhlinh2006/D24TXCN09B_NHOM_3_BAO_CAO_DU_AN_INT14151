@@ -1,13 +1,14 @@
 {
-  "model_name": "Support Vector Machine",
-  "algorithm": "LinearSVC (C=1.0, Calibrated cv=5)",
-  "feature_extractor": "TF-IDF (1-2 ngrams, 10000 max_features)",
-  "train_samples": 4459,
+  "model_name": "Support Vector Machine (Retrained)",
+  "version": "1.1.20261128",
+  "algorithm": "LinearSVC (Calibrated cv=5)",
+  "train_samples": 4466,
   "test_samples": 1115,
-  "accuracy": 0.9874439461883409,
-  "precision": 0.9530201342281879,
+  "feedback_samples_added": 7,
+  "accuracy": 0.9883408071748879,
+  "precision": 0.9594594594594594,
   "recall": 0.9530201342281879,
-  "f1_score": 0.9530201342281879,
+  "f1_score": 0.9562289562289562,
   "confusion_matrix": {
     "labels": [
       "ham",
@@ -15,44 +16,17 @@
     ],
     "matrix": [
       [
-        959,
-        7
+        960,
+        6
       ],
       [
         7,
         142
       ]
     ],
-    "tn": 959,
-    "fp": 7,
+    "tn": 960,
+    "fp": 6,
     "fn": 7,
     "tp": 142
-  },
-  "classification_report": {
-    "ham": {
-      "precision": 0.9927536231884058,
-      "recall": 0.9927536231884058,
-      "f1-score": 0.9927536231884058,
-      "support": 966.0
-    },
-    "spam": {
-      "precision": 0.9530201342281879,
-      "recall": 0.9530201342281879,
-      "f1-score": 0.9530201342281879,
-      "support": 149.0
-    },
-    "accuracy": 0.9874439461883409,
-    "macro avg": {
-      "precision": 0.9728868787082968,
-      "recall": 0.9728868787082968,
-      "f1-score": 0.9728868787082968,
-      "support": 1115.0
-    },
-    "weighted avg": {
-      "precision": 0.9874439461883409,
-      "recall": 0.9874439461883409,
-      "f1-score": 0.9874439461883409,
-      "support": 1115.0
-    }
   }
 }
