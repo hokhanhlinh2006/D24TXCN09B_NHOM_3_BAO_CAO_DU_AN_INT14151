@@ -1,0 +1,58 @@
+{
+  "model_name": "Random Forest",
+  "algorithm": "RandomForestClassifier (n_estimators=200)",
+  "feature_extractor": "TF-IDF (1-2 ngrams, 5000 max_features)",
+  "train_samples": 4459,
+  "test_samples": 1115,
+  "accuracy": 0.9883408071748879,
+  "precision": 0.9927536231884058,
+  "recall": 0.9194630872483222,
+  "f1_score": 0.9547038327526133,
+  "confusion_matrix": {
+    "labels": [
+      "ham",
+      "spam"
+    ],
+    "matrix": [
+      [
+        965,
+        1
+      ],
+      [
+        12,
+        137
+      ]
+    ],
+    "tn": 965,
+    "fp": 1,
+    "fn": 12,
+    "tp": 137
+  },
+  "classification_report": {
+    "ham": {
+      "precision": 0.9877175025588536,
+      "recall": 0.9989648033126294,
+      "f1-score": 0.993309315491508,
+      "support": 966.0
+    },
+    "spam": {
+      "precision": 0.9927536231884058,
+      "recall": 0.9194630872483222,
+      "f1-score": 0.9547038327526133,
+      "support": 149.0
+    },
+    "accuracy": 0.9883408071748879,
+    "macro avg": {
+      "precision": 0.9902355628736297,
+      "recall": 0.9592139452804758,
+      "f1-score": 0.9740065741220607,
+      "support": 1115.0
+    },
+    "weighted avg": {
+      "precision": 0.9883904908761659,
+      "recall": 0.9883408071748879,
+      "f1-score": 0.9881503765425436,
+      "support": 1115.0
+    }
+  }
+}

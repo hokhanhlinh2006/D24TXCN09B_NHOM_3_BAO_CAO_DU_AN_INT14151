@@ -1,0 +1,54 @@
+[
+  {
+    "Model": "SVM (LinearSVC)",
+    "Algorithm": "LinearSVC (C=1.0, Calibrated cv=5)",
+    "Accuracy": "98.74%",
+    "Precision (Spam)": "95.30%",
+    "Recall (Spam)": "95.30%",
+    "F1-Score (Spam)": "95.30%",
+    "TN (Ham đúng)": 959,
+    "FP (Đoán nhầm Spam)": 7,
+    "FN (Bỏ sót Spam)": 7,
+    "TP (Bắt đúng Spam)": 142,
+    "Status": "Đã chạy thực tế"
+  },
+  {
+    "Model": "Random Forest",
+    "Algorithm": "RandomForestClassifier (n_estimators=200)",
+    "Accuracy": "98.83%",
+    "Precision (Spam)": "99.28%",
+    "Recall (Spam)": "91.95%",
+    "F1-Score (Spam)": "95.47%",
+    "TN (Ham đúng)": 965,
+    "FP (Đoán nhầm Spam)": 1,
+    "FN (Bỏ sót Spam)": 12,
+    "TP (Bắt đúng Spam)": 137,
+    "Status": "Đã chạy thực tế"
+  },
+  {
+    "Model": "Bi-GRU",
+    "Algorithm": "Deep Learning / Transformer",
+    "Accuracy": "Chờ cài PyTorch",
+    "Precision (Spam)": "-",
+    "Recall (Spam)": "-",
+    "F1-Score (Spam)": "-",
+    "TN (Ham đúng)": "-",
+    "FP (Đoán nhầm Spam)": "-",
+    "FN (Bỏ sót Spam)": "-",
+    "TP (Bắt đúng Spam)": "-",
+    "Status": "Mã nguồn sẵn sàng"
+  },
+  {
+    "Model": "DistilBERT",
+    "Algorithm": "Deep Learning / Transformer",
+    "Accuracy": "Chờ cài PyTorch",
+    "Precision (Spam)": "-",
+    "Recall (Spam)": "-",
+    "F1-Score (Spam)": "-",
+    "TN (Ham đúng)": "-",
+    "FP (Đoán nhầm Spam)": "-",
+    "FN (Bỏ sót Spam)": "-",
+    "TP (Bắt đúng Spam)": "-",
+    "Status": "Mã nguồn sẵn sàng"
+  }
+]
