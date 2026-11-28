@@ -1,0 +1,13 @@
+{
+  "benchmark_samples": 100,
+  "svm_latency_ms": 0.85,
+  "svm_total_ms": 85.39,
+  "rf_latency_ms": 13.02,
+  "rf_total_ms": 1302.46,
+  "char_stats": {
+    "ham_mean_chars": 71.5,
+    "spam_mean_chars": 138.7,
+    "ham_mean_words": 14.3,
+    "spam_mean_words": 23.9
+  }
+}
