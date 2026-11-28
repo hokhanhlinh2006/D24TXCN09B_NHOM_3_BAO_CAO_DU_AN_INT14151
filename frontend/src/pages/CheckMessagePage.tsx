@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, ShieldAlert, ShieldCheck, Sparkles, Flag } from 'lucide-react';
 import { api } from '../services/api';
 import { PredictResponse } from '../types';
@@ -12,6 +12,20 @@ export const CheckMessagePage: React.FC<CheckMessagePageProps> = ({ onReportMisc
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<PredictResponse | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const auto = params.get('auto');
+    if (auto === 'spam') {
+      const msg = 'URGENT! You have won a 1 week FREE membership in our £100,000 prize jackpot! Txt CLAIM to 81010 to receive. T&C apply.';
+      setMessage(msg);
+      api.predict({ message: msg }).then(setResult).catch(console.error);
+    } else if (auto === 'ham') {
+      const msg = 'Hey buddy, are we still meeting up for lunch at the cafeteria at 12:30 PM today? Let me know!';
+      setMessage(msg);
+      api.predict({ message: msg }).then(setResult).catch(console.error);
+    }
+  }, []);
 
   // Mẫu tin nhắn thử nghiệm nhanh
   const sampleMessages = [

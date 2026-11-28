@@ -10,7 +10,19 @@ import { FeedbackPage } from './pages/FeedbackPage';
 import { api } from './services/api';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('home');
+  const getInitialTab = () => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam && ['home', 'check', 'dashboard', 'history', 'feedback'].includes(tabParam)) {
+      return tabParam;
+    }
+    const hash = window.location.hash.replace('#', '');
+    if (['home', 'check', 'dashboard', 'history', 'feedback'].includes(hash)) {
+      return hash;
+    }
+    return 'home';
+  };
+  const [activeTab, setActiveTab] = useState<string>(getInitialTab);
   const [isBackendHealthy, setIsBackendHealthy] = useState<boolean | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   

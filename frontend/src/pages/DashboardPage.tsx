@@ -37,6 +37,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ showToast }) => {
 
   useEffect(() => {
     fetchDashboard();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'models') {
+      setTimeout(() => {
+        const el = document.getElementById('model-switcher-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 400);
+    }
   }, []);
 
   const handleSwitchModel = async (targetKey: string) => {
@@ -167,7 +174,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ showToast }) => {
           </div>
 
           {/* Mô hình AI đang kích hoạt & Bộ chuyển đổi mô hình (Model Switcher) */}
-          <div className="dashboard-section-card">
+          <div className="dashboard-section-card" id="model-switcher-section">
             <div className="flex-between model-switch-header">
               <div>
                 <h3 className="card-section-title">
